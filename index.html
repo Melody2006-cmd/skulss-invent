@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>School's Inventory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>School’s Inventory</h2>
+      <ul>
+        <li class="nav-item active" data-page="home">🏠 Home</li>
+        <li class="nav-item" data-page="items">📦 Manage Items</li>
+        <li class="nav-item" data-page="history">📜 Transaction History</li>
+      </ul>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+
+      <!-- Top bar with notification and profile -->
+      <header class="topbar">
+        <h1 id="page-title">Home</h1>
+
+        <div class="top-right">
+          <div class="notif" id="notifBtn" title="Notifications">
+            <span class="bell">🔔</span>
+            <span class="notif-count" id="notifCount">3</span>
+          </div>
+
+          <div class="profile">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="avatar" alt="User">
+            <div class="dropdown">
+              <button class="dropdown-btn">▼</button>
+              <div class="dropdown-content">
+                <a href="#">Change Profile</a>
+                <a href="#">Settings</a>
+                <a href="#">Help & Support</a>
+                <hr>
+                <a href="#" class="logout">Logout</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Pages -->
+      <section id="home" class="page active">
+        <div class="page-inner">
+          <!-- Summary boxes -->
+          <div class="summary-container">
+            <div class="summary-box">
+              <h3>Total Items</h3>
+              <p id="totalItems">0</p>
+            </div>
+            <div class="summary-box">
+              <h3>Usable</h3>
+              <p id="usableItems">0</p>
+            </div>
+            <div class="summary-box">
+              <h3>Broken</h3>
+              <p id="brokenItems">0</p>
+            </div>
+            <div class="summary-box">
+              <h3>Borrowed</h3>
+              <p id="borrowedItems">0</p>
+            </div>
+          </div>
+
+          <!-- Home layout: chart left, report box right -->
+          <div class="home-layout">
+            <div class="chart-wrapper">
+              <h3>Inventory Overview</h3>
+              <canvas id="inventoryChart"></canvas>
+            </div>
+
+            <aside class="report-box">
+              <h3>Report History</h3>
+              <ul class="report-list" id="report-list">
+                <li>📄 2025-09-30 — Report generated successfully</li>
+                <li>📄 2025-10-01 — Report generated successfully</li>
+              </ul>
+              <button id="generate-btn">Generate Report</button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="items" class="page">
+        <div class="page-inner">
+          <div class="manage-container">
+            <h2>Manage Items</h2>
+
+            <div class="item-form">
+              <input type="text" id="itemName" placeholder="Item Name">
+              <input type="text" id="itemCategory" placeholder="Category">
+              <select id="itemStatus">
+                <option value="usable">Usable / Available</option>
+                <option value="borrowed">Borrowed</option>
+                <option value="broken">Broken / Defective</option>
+              </select>
+              <input type="number" id="itemQuantity" placeholder="Quantity" min="1">
+              <button id="addItemBtn">Add Item</button>
+              <button id="cancelEditBtn" class="hidden">Cancel Edit</button>
+            </div>
+
+            <table id="itemTable">
+              <thead>
+                <tr><th>Item Name</th><th>Category</th><th>Status</th><th>Quantity</th><th>Actions</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="history" class="page">
+        <div class="page-inner">
+          <h2>Transaction History</h2>
+          <ul class="history-list" id="historyList">
+            <li>📅 2025-09-20 — Generated report for IT Department</li>
+            <li>📅 2025-09-22 — Borrowed chairs (25 pcs)</li>
+            <li>📅 2025-09-30 — Returned borrowed equipment</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Chart.js for chart, then our script -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
